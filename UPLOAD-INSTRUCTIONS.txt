@@ -1,0 +1,54 @@
+============================================
+HƯỚNG DẪN FIX LỖI CORS - CẦN UPLOAD 3 FILE
+============================================
+
+BẠN PHẢI UPLOAD 3 FILE SAU LÊN SERVER devialet.ct.ws:
+
+1. deploy-byethost/public/index.php
+2. deploy-byethost/public/.htaccess  
+3. deploy-byethost/routes/api.php
+
+============================================
+CÁCH 1: UPLOAD QUA CPANEL FILE MANAGER
+============================================
+
+1. Đăng nhập vào: https://byet.host/ hoặc cPanel của bạn
+2. Mở "File Manager"
+3. Vào thư mục: htdocs/public/
+4. Upload file index.php và .htaccess (ghi đè file cũ)
+5. Quay lại htdocs/routes/
+6. Upload file api.php (ghi đè file cũ)
+7. Clear cache trình duyệt: Ctrl + Shift + R
+
+============================================
+CÁCH 2: UPLOAD QUA FTP (FILEZILLA)
+============================================
+
+1. Mở FileZilla
+2. Kết nối với thông tin FTP của Byethost
+3. Vào Remote site: /htdocs/
+4. Drag & drop 3 file từ local vào server:
+   - public/index.php → /htdocs/public/
+   - public/.htaccess → /htdocs/public/
+   - routes/api.php → /htdocs/routes/
+5. Chọn "Overwrite" khi được hỏi
+6. Clear cache trình duyệt: Ctrl + Shift + R
+
+============================================
+SAU KHI UPLOAD XONG
+============================================
+
+1. Mở trình duyệt
+2. Hard refresh: Ctrl + Shift + R (Windows) hoặc Cmd + Shift + R (Mac)
+3. Hoặc Clear browsing data → Cached images and files
+4. Test lại website: https://devialet.vercel.app
+
+============================================
+KIỂM TRA XEM ĐÃ UPLOAD THÀNH CÔNG CHƯA
+============================================
+
+Mở: https://devialet.ct.ws/api/categories
+Xem Network tab trong DevTools:
+- Response Headers phải có: Access-Control-Allow-Origin: https://devialet.vercel.app
+
+Nếu không có header này → chưa upload thành công!
